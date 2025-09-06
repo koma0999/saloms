@@ -1,0 +1,43 @@
+/* * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: skyblue;
+  font-family: Arial, sans-serif;
+}
+
+#game {
+  position: relative;
+  width: 400px;
+  height: 500px;
+  background: linear-gradient(to bottom, skyblue, lightgreen);
+  overflow: hidden;
+  border: 3px solid #333;
+  border-radius: 10px;
+}
+
+#bird {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  background: yellow;
+  border-radius: 50%;
+  left: 50px;
+  top: 200px;
+}
+
+#obstacle {
+  position: absolute;
+  width: 60px;
+  height: 150px;
+  background: green;
+  right: 0;
+  bottom: 0;
+} */

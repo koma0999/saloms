@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qush O‘yini</title>
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: skyblue;
+      font-family: sans-serif;
+    }
+    #game {
+      position: relative;
+      width: 400px;
+      height: 500px;
+      background: linear-gradient(to bottom, skyblue, lightgreen);
+      border: 3px solid #333;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    #bird {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background: yellow;
+      border-radius: 50%;
+      left: 50px;
+      top: 200px;
+    }
+    .obstacle {
+      position: absolute;
+      width: 60px;
+      background: green;
+      left: 400px;
+    }
+    #scoreboard {
+      margin-top: 10px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #333;
+    }
+    #controls {
+      margin-top: 10px;
+      display: flex;
+      gap: 20px;
+    }
+    button {
+      padding: 12px 22px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      background: #333;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #555;
+    }
+  </style>
+</head>
+<body>
+  <div id="game">
+    <div id="bird"></div>
+    <div id="topObstacle" class="obstacle"></div>
+    <div id="bottomObstacle" class="obstacle"></div>
+  </div>
+
+  <div id="scoreboard">Bosishlar: 0</div>
+
+  <div id="controls">
+    <button id="upBtn">⬆ Tepaga</button>
+    <button id="downBtn">⬇ Pastga</button>
+  </div>
+
+  <script>
+    const bird = document.getElementById("bird");
+    const game = document.getElementById("game");
+    const topObstacle = document.getElementById("topObstacle");
+    const bottomObstacle = document.getElementById("bottomObstacle");
+    const upBtn = document.getElementById("upBtn");
+    const downBtn = document.getElementById("downBtn");
+    const scoreboard = document.getElementById("scoreboard");
+
+    let birdY = 200;
+    let gravity = 3;
+    let jumpPower = 50;
+    let isGameOver = false;
+    let obstacleX = 400;
+    let clickCount = 0;
+
+    function update() {
+      if (isGameOver) return;
+
+      birdY += gravity;
+      bird.style.top = birdY + "px";
+
+      // to‘siqlar chapga qarab yuradi
+      obstacleX -= 4;
+      if (obstacleX < -60) {
+        // qaytib yana o‘ngdan chiqadi
+        obstacleX = 400;
+        let gap = 140;
+        let topHeight = Math.floor(Math.random() * 200) + 50;
+        topObstacle.style.height = topHeight + "px";
+        topObstacle.style.top = "0px";
+        bottomObstacle.style.height = (game.offsetHeight - topHeight - gap) + "px";
+        bottomObstacle.style.bottom = "0px";
+      }
+
+      topObstacle.style.left = obstacleX + "px";
+      bottomObstacle.style.left = obstacleX + "px";
+
+      // o‘yin tugash shartlari
+      if (
+        birdY + bird.offsetHeight > game.offsetHeight ||
+        birdY < 0 ||
+        (obstacleX < 90 &&
+          obstacleX + topObstacle.offsetWidth > 50 &&
+          (birdY < topObstacle.offsetHeight ||
+           birdY + bird.offsetHeight > game.offsetHeight - bottomObstacle.offsetHeight))
+      ) {
+        alert("Game Over! 😢\nBosishlar: " + clickCount);
+        isGameOver = true;
+        location.reload();
+      }
+
+      requestAnimationFrame(update);
+    }
+
+    function moveBird(direction) {
+      if (isGameOver) return;
+      if (direction === "up") {
+        birdY -= jumpPower;
+      } else if (direction === "down") {
+        birdY += jumpPower;
+      }
+      clickCount++;
+      scoreboard.textContent = "Bosishlar: " + clickCount;
+    }
+
+    upBtn.addEventListener("click", () => moveBird("up"));
+    downBtn.addEventListener("click", () => moveBird("down"));
+
+    update();
+  </script>
+</body>
+</html>
